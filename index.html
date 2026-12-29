@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="std-layout">
+
+    <header class="std-header">
+        <div class="std-brand">
+            <div class="std-logo">🎓</div>
+            <div>
+                <h1 class="std-title">Student Performance Dashboard</h1>
+                <p class="std-subtitle">Analyze student marks and performance</p>
+            </div>
+        </div>
+        <button class="std-add-button" id="stdOpenAdd"> + Add New Student</button>
+    </header>
+
+    <section class="std-summary">
+        <div class="std-stat">
+            <div class="std-stat-icon">👤</div>
+            <div>
+                <div class="std-stat-label">Total Students</div>
+                <div class="std-stat-number" id="stdTotal">0</div>
+            </div>
+        </div>
+        <div class="std-stat">
+            <div class="std-stat-icon">📊</div>
+            <div>
+                <div class="std-stat-label">Class Average</div>
+                <div class="std-stat-number" id="stdAverage">0.00</div>
+            </div>
+        </div>
+        <div class="std-stat">
+            <div class="std-stat-icon">✓</div>
+            <div>
+                <div class="std-stat-label">Passed</div>
+                <div class="std-stat-number" id="stdPassed">0</div>
+            </div>
+        </div>
+        <div class="std-stat">
+            <div class="std-stat-icon">✕</div>
+            <div>
+                <div class="std-stat-label">Failed</div>
+                <div class="std-stat-number" id="stdFailed">0</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="std-controls">
+        <div class="std-search">
+            <span class="search-icon">🔍</span>
+            <input id="stdSearch" type="search" placeholder="Search student by name...">
+        </div>
+
+        <div class="std-filters">
+            <button class="std-filter std-active" data-filter="all">All</button>
+            <button class="std-filter" data-filter="above">80 & Above</button>
+            <button class="std-filter" data-filter="passed">Passed</button>
+            <button class="std-filter" data-filter="failed">Failed</button>
+        </div>
+
+        <div class="std-count" id="stdCount">Showing 0 of 0 students</div>
+    </section>
+
+    <section class="std-list" id="stdList"></section>
+
+    <section class="std-bottom">
+        <div class="std-panel">
+            <h2 class="std-panel-title">🏆 Class Topper</h2>
+            <div id="stdTopper"></div>
+        </div>
+        <div class="std-panel">
+            <h2 class="std-panel-title">📊 Students Above Class Average</h2>
+            <div class="std-table-wrap">
+                <table class="std-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stdAbove"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="std-panel">
+            <h2 class="std-panel-title">Students in Alphabetical Order</h2>
+            <div class="std-table-wrap">
+                <table class="std-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stdAlphabetical"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+<div class="stdBg" id="stdBg">
+    <div class="stdOverlay">
+    <div class="std-modal">
+        <div class="stdheader">
+            <h2 class="stdtitle" id="stdTitle">Add New Student</h2>
+            <button class="std-close" id="stdClose" type="button">x</button>
+        </div>
+
+        <form id="stdForm">
+            <label class="std-label" for="stdName">Student Name <span class="std-required">*</span></label>
+            <input class="std-name-input" id="stdName" type="text" placeholder="Enter student name" required>
+            <div class="std-error" id="stdNameError">Please enter a student name.</div>
+
+            <div class="std-label">Marks (5 subjects) <span class="std-required">*</span></div>
+
+            <div id="stdMarkInputs"></div>
+            <div class="std-error" id="stdMarksError">Enter marks between 0 and 100 for all subjects.</div>
+
+            <div class="std-modal-buttons">
+                <button class="stdSave" type="submit" id="stdSave">Add Student</button>
+                <button class="stdCancel" type="button" id="stdCancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+    </div>
+</div>
+</body>
+</html>
